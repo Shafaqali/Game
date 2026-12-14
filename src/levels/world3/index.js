@@ -1,0 +1,1 @@
+export const world3={id:3,name:'ICE WORLD',platformMaterial:'frosted-ice',hazard:'ice-spikes',ambient:'snow',enemySet:['Ice Monster','Frost Bat'],boss:'Frost Warden',accent:0x9cecff};
