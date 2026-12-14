@@ -1,0 +1,1 @@
+export const world4={id:4,name:'DARK CASTLE',platformMaterial:'gothic-stone',hazard:'arcane-traps',ambient:'violet-mist',enemySet:['Skeleton Warrior','Dark Knight'],boss:'The Hollow Knight',accent:0xb58aff};
