@@ -1,0 +1,1 @@
+export const world1={id:1,name:'FOREST ESCAPE',platformMaterial:'mossy-stone',hazard:'thorns',ambient:'fireflies',enemySet:['Forest Goblin','Flying Bat'],boss:'The Thorn King',accent:0x62dca7};
