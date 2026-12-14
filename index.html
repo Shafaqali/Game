@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="SHADOW ESCAPE — find the access keys, avoid the guard, and escape the facility.">
+  <title>SHADOW ESCAPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shadow Escape home"><span class="brand-mark">S</span><span>SHADOW<span class="brand-light">ESCAPE</span></span></a>
+      <div class="top-status"><span class="live-dot"></span> FACILITY 07 <span class="divider">/</span> NIGHT SHIFT</div>
+      <button class="icon-button" id="soundBtn" aria-label="Toggle sound">♪ <span>SOUND</span></button>
+    </header>
+
+    <section class="game-layout">
+      <aside class="mission-panel">
+        <p class="eyebrow">MISSION 01 <span>•</span> INFILTRATION</p>
+        <h1>DON'T<br><em>GET</em> CAUGHT.</h1>
+        <p class="mission-copy">The facility is on lockdown. Find the access keys, stay out of sight, and make it to the extraction door.</p>
+        <div class="objective-card">
+          <div class="objective-heading"><span>YOUR OBJECTIVE</span><span id="keyCount">0 / 3</span></div>
+          <div class="key-progress"><i id="progressFill"></i></div>
+          <ul class="objective-list">
+            <li id="obj1"><b>01</b> Locate access keycards</li>
+            <li id="obj2"><b>02</b> Avoid the security patrol</li>
+            <li id="obj3"><b>03</b> Reach the extraction door</li>
+          </ul>
+        </div>
+        <div class="alert-card"><span class="alert-icon">!</span><div><strong>SECURITY WARNING</strong><small>Guard patrol is active. Avoid the light.</small></div></div>
+        <div class="control-hint"><span>MOVE</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="or">OR</span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+      </aside>
+
+      <section class="game-column">
+        <div class="game-toolbar"><div><span class="status-label">LIVE FEED</span><span class="feed-dot"></span><span id="gameStatus">SYSTEM ONLINE</span></div><div class="toolbar-right"><span id="timer">00:00</span><button id="pauseBtn" class="pause-button">Ⅱ PAUSE</button></div></div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="600" aria-label="Shadow Escape game area"></canvas>
+          <div class="overlay" id="startOverlay">
+            <div class="overlay-card"><p class="eyebrow">CLASSIFIED • LEVEL 01</p><h2>THE<br><span>FACILITY</span></h2><p>Three keycards. One way out. Don't let them see you.</p><button class="primary-button" id="startBtn">START MISSION <span>↗</span></button><small>WASD / ARROW KEYS TO MOVE</small></div>
+          </div>
+          <div class="overlay hidden" id="endOverlay"><div class="overlay-card"><p class="eyebrow" id="endEyebrow">MISSION COMPLETE</p><h2 id="endTitle">YOU<br><span>ESCAPED.</span></h2><p id="endText">You made it out of the facility.</p><button class="primary-button" id="restartBtn">PLAY AGAIN <span>↻</span></button></div></div>
+          <div class="overlay hidden" id="pauseOverlay"><div class="overlay-card"><p class="eyebrow">MISSION PAUSED</p><h2>TAKE A<br><span>BREATH.</span></h2><button class="primary-button" id="resumeBtn">RESUME <span>▶</span></button></div></div>
+        </div>
+        <div class="bottom-bar"><span><i class="mini-dot safe"></i> YOU</span><span><i class="mini-dot danger"></i> SECURITY</span><span><i class="mini-dot item"></i> KEYCARD</span><span class="tip">TIP: SHADOWS KEEP YOU HIDDEN</span></div>
+      </section>
+    </section>
+    <footer><span>SHADOW ESCAPE <b>© 2026</b></span><span>STEALTH IS YOUR ONLY WEAPON</span><span>BUILD 0.1.0</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
