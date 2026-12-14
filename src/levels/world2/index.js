@@ -1,0 +1,1 @@
+export const world2={id:2,name:'LAVA KINGDOM',platformMaterial:'basalt',hazard:'lava-vents',ambient:'embers',enemySet:['Fire Demon','Ash Bat'],boss:'Ember Tyrant',accent:0xff783b};
