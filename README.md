@@ -1,35 +1,28 @@
-# SHADOW ESCAPE
-A Phaser 3 cinematic fantasy platformer in active development.
+# SHADOW ESCAPE — Browser 3D Edition
+A browser-playable 2.5D fantasy platformer prototype built with Babylon.js and WebGL. The previous Phaser prototype is retained in the repository history; the active entry point now uses Babylon.js.
 
 ## Run locally
 ```bash
 npm install
 npm run start
-``
-Open the Vite URL shown in the terminal. For a production bundle run `npm run build`.
+```
+Open the Vite URL in a modern desktop or mobile browser. Create a production bundle with `npm run build`.
 
-## Current build
-- Phaser 3 + Vite modular ES-module architecture.
-- Moonlit fantasy main menu and level-selection screen.
-- Side-scrolling platformer foundation with keyboard and touch input.
-- Run, jump/double-jump, sword attack, special attack and potion input.
-- Patrol enemies, hit points, collectibles, hazards, checkpoint, portal exit, pause and results flow.
-- Versioned LocalStorage profile, currency, XP, stars and level unlocks.
-- Fifty seeded level configurations across five world themes.
-- Separate world metadata modules and a reusable boss entity foundation.
+## Current browser build
+- Babylon.js 3D renderer with real-time lights, fog, glow and shadow-map setup.
+- 3D moonlit fantasy backdrop, gothic keep, mountain silhouettes and forest.
+- Procedurally modelled Shadow Warrior with crimson scarf and emissive cyan sword.
+- 3D stone platforms, moss tops, floating coins, goblin enemies and a glowing portal.
+- Side-scrolling 2.5D camera, movement, jump, platform landing, collectible pickups and basic melee hit interaction.
+- Main menu, level picker shell, pause/results overlays, HUD and touch buttons.
+- Vite build pipeline; no Phaser runtime is loaded by the active page.
 
 ## Controls
-- A / D or Left / Right: move
-- Space: jump / double jump
-- J: sword attack
-- K: special attack
-- E: health potion
-- Esc: pause
+- A/D or Left/Right: move
+- Space / Up: jump
+- J: attack
+- Escape: pause
+- Touch: on-screen directional, jump and attack buttons
 
-On touch devices use the on-screen controls.
-
-## Architecture
-`src/scenes` contains Phaser scenes; `src/entities` contains player/enemy/boss entities; `src/systems` contains save, combat, audio and level services; `src/levels` contains deterministic level data and world-specific definitions; `src/config` contains shared constants. The game uses original Phaser-drawn procedural art in this foundation. The renderer is designed to accept hand-painted sprite atlases and animation sheets in a later art-production pass.
-
-## Status
-This is an actively developed playable foundation / vertical-slice milestone, not a claimed final AAA release. Remaining work includes full boss integration and patterns, richer per-world environment rendering, final character/enemy sprite animation atlases, complete audio/music, complete menu destinations/upgrades/achievements, expanded QA and mobile performance profiling.
+## Honest development status
+This is an early playable 3D prototype, not a finished Unity-equivalent production game. Character and environment are currently assembled from procedural 3D meshes; final hand-authored GLB models, rigged animation clips, detailed world assets, proper collision/AI, persistent accounts/progression, audio, level-specific layouts and extensive device QA are still required. Babylon.js provides a browser-based 3D engine; it does not automatically supply AAA art assets.
