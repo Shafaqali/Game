@@ -1,0 +1,1 @@
+export const world5={id:5,name:'FINAL KINGDOM',platformMaterial:'floating-crystal',hazard:'void-rifts',ambient:'starfall',enemySet:['Shadow Monster','Void Guard'],boss:'The Void Sovereign',accent:0xd9a8ff};
