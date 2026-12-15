@@ -1,7 +1,7 @@
 # SHADOW ESCAPE — Game Design Document
-**Genre:** 2D cinematic fantasy action-platformer  
+**Genre:** cinematic 2.5D fantasy action-platformer  
 **Target:** modern desktop and Android browsers  
-**Rendering:** Phaser 3, WebGL with Canvas fallback  
+**Rendering:** Babylon.js 7, WebGL with a side-on camera  
 **Reference direction:** The supplied menu and gameplay images establish a moonlit cobalt-blue fantasy world, a luminous oversized moon, distant gothic castle, layered forest silhouettes, mossy stone platforms, cyan sword energy, gold UI trim and a black-haired warrior with a vivid red scarf.
 
 ## 1. Experience pillars
@@ -16,7 +16,7 @@
 - Menu composition: profile and currencies at top, large title and stacked primary actions on the left, warrior foreground near center, moon/castle vista behind, daily challenge at upper right and reward shortcuts along the bottom.
 - Gameplay composition: compact top HUD, mission panel upper left, side-scrolling playable space, stone/moss platforms, bridge and hazards, enemy health bars, portal/exit at far right, virtual controls at lower corners.
 - Character silhouette: spiky black hair, red scarf with trailing cloth, dark layered tunic, boots and cyan energy blade. Silhouette and palette remain consistent across worlds.
-- All scene art is drawn from reusable vector/particle primitives in this first asset pipeline. Production sprite atlases can replace renderers without changing gameplay contracts.
+- The current browser prototype uses reusable Babylon.js geometry, lighting, glow, fog and layered scenery as a placeholder art pipeline. It is not yet the final hand-painted 2D artwork shown in the visual references. Production character/enemy sprite atlases, environment paintings, VFX and animation sets remain a required art-production milestone.
 
 ## 3. Core loop
 Explore → traverse platform challenges → fight enemies → collect coins/gems/keys → activate checkpoint → reach portal → earn stars/XP → unlock next stage and upgrades.
@@ -40,16 +40,17 @@ Each level is generated from an explicit configuration record with its own seed,
 Three stars are awarded for completion based on deaths, time and optional collectibles. SaveSystem stores versioned profile, currencies, XP, unlocked level, best stars, achievements, settings and upgrades in LocalStorage. Invalid or old save data is safely migrated/reset.
 
 ## 8. Technical architecture
-- Phaser Scene lifecycle: Boot → Preload → MainMenu ↔ LevelSelect → Game; Pause and Results are overlays/scenes.
+- Active runtime: Babylon.js Engine + Scene, a side-on camera, reusable mesh/material builders, and HTML/CSS overlays for menu and HUD. Legacy Phaser scene/entity modules remain in the repository but are not the active entry point.
+- Main flow: Main Menu ↔ Level Select → Game → Pause / Results.
 - Entities: Player, Enemy, Boss, Collectible, Portal.
 - Systems: Input, Physics tuning, Combat, LevelManager, SaveSystem, AudioManager, HUD, Effects.
 - Level data: five world modules exporting ten deterministic level records each.
-- Rendering: Phaser WebGL renderer, camera follow/dead-zone, layered background renderers and bounded particle emitters.
+- Rendering: Babylon.js WebGL, camera follow, layered 2.5D scenery, dynamic lights, shadows, glow and bounded visual effects.
 - Performance: object reuse where practical, pooled effects, camera culling, capped particles, device pixel ratio cap, cached textures and no per-frame DOM updates.
 - Audio: Web Audio-compatible Phaser audio facade; user gesture unlocks playback.
 
 ## 9. Acceptance gates
-Phase 1–2: design and modular architecture committed.  
-Vertical slice: menu, level select, playable Forest level, combat, collectibles, portal, pause, result screen and persistent save.  
-Expansion: 50 authored configurations, enemy variety and boss patterns.  
-Release: mobile/desktop QA, performance profiling, accessibility pass and replaceable production art/audio atlases.
+Prototype milestone: Babylon.js browser runtime, responsive menu/HUD, side-scrolling Forest scene, collectible loop, basic goblin encounters, portal, pause and result flow.  
+Next milestone: correct platform physics, authored level layouts, complete combat/health systems, persistence integration and cross-device testing.  
+Art milestone: replace primitive meshes with production-quality illustrated character/enemy/environment assets and animation sets matching the supplied references.  
+Release: mobile/desktop QA, performance profiling, accessibility pass and final audio/art atlases.
