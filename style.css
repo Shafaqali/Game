@@ -62,3 +62,50 @@
  .touch-controls{bottom:9px;left:9px;right:9px}.touch-controls>div{gap:6px}.touch-controls button{width:48px;height:48px;font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Portrait-phone menu composition and landscape gameplay safe areas */
+@supports(height:100svh){html,body,#app{height:100svh}}
+html,body{overscroll-behavior:none}
+#app{min-height:100%;isolation:isolate}
+#game-canvas{z-index:0}
+#vignette{z-index:1}
+#menu,#level-screen,#pause-screen,#result-screen,#hud{z-index:2}
+#menu{overflow:hidden}
+#hud{pointer-events:none}
+#hud button,#hud .touch-controls{pointer-events:auto}
+@media(max-width:700px) and (orientation:portrait){
+ .topbar{height:62px;padding:8px 10px;gap:8px}
+ .profile{gap:7px}.avatar{width:40px;height:40px;font-size:19px}
+ .profile b{font-size:13px}.profile small{font-size:10px}
+ .wallet{font-size:13px;white-space:nowrap}
+ .icon-btn{font-size:21px;padding:3px}.icon-btn small{font-size:9px}
+ .title-lockup{top:19%;left:6%;max-width:90%}
+ .eyebrow{font-size:8px;letter-spacing:2px}
+ .title-lockup h1{font-size:clamp(48px,13vw,76px);line-height:.82;margin:10px 0;letter-spacing:-2px}
+ .title-lockup p{font-size:9px;letter-spacing:1.4px;margin-left:4px}
+ .menu-actions{top:auto;bottom:19%;left:5%;width:54%;gap:7px}
+ .menu-actions button{font-size:12px;padding:11px 12px;min-height:42px}
+ .menu-actions .play-btn{font-size:21px;min-height:58px;padding:13px}
+ .daily{top:39%;right:4%;width:39%;padding:9px;gap:7px}
+ .daily b{font-size:11px}.daily span,.daily strong{font-size:10px}
+ .daily button{font-size:11px;padding:8px}
+ .bottom-note{display:none}
+ .bottom-actions{right:3%;bottom:3%;gap:5px}
+ .bottom-actions button{padding:6px 8px;font-size:19px}
+ .bottom-actions small{font-size:8px}
+ .level-panel{padding:17px;width:94vw;max-height:88svh}
+ .level-panel h2{font-size:22px}.level-panel #level-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .topbar{height:54px;padding:5px 9px}
+ .avatar{width:38px;height:38px}
+ .title-lockup{top:13%;left:4%}
+ .title-lockup h1{font-size:clamp(38px,8vw,64px)}
+ .menu-actions{top:auto;bottom:8%;left:4%;width:35%;gap:5px}
+ .menu-actions button{padding:8px 10px;font-size:11px;min-height:34px}
+ .menu-actions .play-btn{font-size:18px;min-height:46px}
+ .daily{top:17%;right:3%;width:34%;padding:8px}
+ .bottom-note{display:none}
+ .bottom-actions{right:3%;bottom:3%;gap:4px}
+ .bottom-actions button{font-size:18px;padding:5px}
+}
